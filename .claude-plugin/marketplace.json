@@ -1,0 +1,14 @@
+{
+  "name": "claude-skills",
+  "owner": {
+    "name": "LeoTostes3"
+  },
+  "description": "Skills do Claude Code em português, organizadas em plugins por tema.",
+  "plugins": [
+    {
+      "name": "revisao-de-codigo",
+      "source": "./plugins/revisao-de-codigo",
+      "description": "Revisão de código em português: pente-fino para PRs, diffs e branches, com parecer por severidade e decisão clara."
+    }
+  ]
+}

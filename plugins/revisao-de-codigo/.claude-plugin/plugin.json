@@ -1,0 +1,8 @@
+{
+  "name": "revisao-de-codigo",
+  "description": "Revisão de código em português: pente-fino para PRs, diffs e branches, com parecer por severidade e decisão clara.",
+  "version": "1.0.0",
+  "author": {
+    "name": "LeoTostes3"
+  }
+}

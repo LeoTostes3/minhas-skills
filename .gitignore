@@ -1,0 +1,25 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+.vs/
+*.swp
+
+# Arquivos temporários e de backup
+*.bak
+*.tmp
+*~
+
+# Configuração local do Claude Code
+.claude/settings.local.json
+
+# Segredos (nunca versionar)
+.env
+.env.*
+*.pem
+*.key
+.npmrc
