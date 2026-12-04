@@ -45,13 +45,13 @@ Sem acesso ao board, a skill pede que você cole o título e os critérios de ac
 
 ### Permissões
 
-O `SKILL.md` declara apenas ferramentas de leitura: `Read`, `Grep`, `Glob`, `WebFetch` e os comandos `git diff`, `git log`, `git show`, `git blame`, `gh pr view`, `gh pr diff`, `gh pr checks` e `az boards work-item show`. A consulta à web serve só para documentação pública e avisos de segurança, sem enviar código ou nomes do projeto.
+O `SKILL.md` declara apenas ferramentas de leitura: `Read`, `Grep`, `Glob`, `WebFetch` e os comandos `git fetch`, `git diff`, `git log`, `git show`, `git blame`, `gh pr view`, `gh pr diff`, `gh pr checks` e `az boards work-item show`. O `git fetch` só traz o commit do PR para leitura (`git show FETCH_HEAD:<arquivo>`); a skill nunca troca a branch nem altera a pasta de trabalho. A consulta à web serve só para documentação pública e avisos de segurança, sem enviar código ou nomes do projeto.
 
 ---
 
 ## Como usar
 
-Peça a revisão em linguagem natural ou chame a skill pelo nome. Ela sempre pede a **US** e o **PR** antes de começar.
+Peça a revisão em linguagem natural ou chame a skill pelo nome. Ela precisa da **US** e do **PR**: se o PR já cita a US (por exemplo `AB#4567` na descrição), ela usa essa; senão, pergunta antes de começar.
 
 ```text
 /revisao-de-codigo:pente-fino revisar o PR https://github.com/<org>/<repo>/pull/123, US AB#4567

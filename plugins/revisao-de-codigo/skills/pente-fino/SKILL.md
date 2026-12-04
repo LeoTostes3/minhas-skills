@@ -17,6 +17,7 @@ allowed-tools:
   - Grep
   - Glob
   - WebFetch
+  - Bash(git fetch:*)
   - Bash(git diff:*)
   - Bash(git log:*)
   - Bash(git show:*)
@@ -59,11 +60,13 @@ A skill apenas lê e analisa: não altera código.
 
 ## Entradas obrigatórias
 
-Antes de qualquer análise, confirmar que o usuário informou as duas coisas abaixo.
+Antes de qualquer análise, confirmar que as duas coisas abaixo estão disponíveis.
 Se faltar alguma, **pedir e aguardar**; não iniciar a revisão sem a resposta.
 
 1. **US / item de trabalho no board:** número ou link (ex.: `AB#12345`, link do Azure Boards, Jira ou GitHub Issue).
 2. **PR:** link ou número do pull request. Se o PR ainda não existe, a branch a revisar e a branch de destino (para revisar `git diff <destino>...<branch>`).
+
+**US citada no PR:** se o usuário não informou a US, mas a descrição ou o título do PR a citam (`AB#12345`, link do board, "Closes #123"), usar essa US sem perguntar e registrar a origem na identificação do parecer ("US tirada da descrição do PR"). Se o PR citar mais de um item, preferir a US à task ou ao bug e mencionar os demais. Só perguntar quando o PR não citar nenhuma.
 
 Se o usuário responder que **não há US**, seguir com a descrição do PR como referência e registrar "US não informada" no parecer, sem inventar critérios de aceite.
 
@@ -72,7 +75,19 @@ Com as duas informações:
 - Revisar o PR **contra a US**: a mudança entrega o que foi pedido, sem sobrar nem faltar escopo?
 - Apontar divergências entre a US e o PR (requisito não atendido, escopo extra, critério de aceite sem teste).
 
-Para ler a US no Azure Boards, usar `az boards work-item show` (somente leitura). Se a US estiver em outro board ou não for acessível, pedir ao usuário que cole o título e os critérios de aceite.
+Para ler a US no Azure Boards, usar `az boards work-item show --id <n> -o json` (somente leitura) e extrair título, descrição e critérios de aceite (`Microsoft.VSTS.Common.AcceptanceCriteria`). No Windows, a saída pode chegar com acentos corrompidos ou quebrar pela codificação do terminal: definir UTF-8 antes de chamar (`PYTHONIOENCODING=utf-8` no Bash; `[Console]::OutputEncoding = [Text.Encoding]::UTF8` no PowerShell). Se ainda assim falhar, ou se a US estiver em outro board ou não for acessível, pedir ao usuário que cole o título e os critérios de aceite.
+
+### Ler o código completo do PR
+
+O diff mostra só as linhas alteradas; a Fase 3 pede o código em volta. Ler os arquivos **na versão do PR**, sem trocar a branch de quem pediu:
+
+1. **Checkout local no mesmo commit do PR** (compare com `gh pr view <n> --json headRefOid`): ler os arquivos direto.
+2. **Senão**, trazer o commit do PR sem mudar a branch atual e ler cada arquivo dele:
+   - GitHub: `git fetch origin pull/<n>/head` e depois `git show FETCH_HEAD:<caminho/do/arquivo>`;
+   - outros provedores: `git fetch origin <branch-do-pr>` e `git show FETCH_HEAD:<caminho/do/arquivo>`.
+3. Para o lado antigo, `git show <branch-de-destino>:<caminho>` ou `git blame`.
+
+Nunca usar `git checkout`, `git switch`, `git pull` ou `git merge`: alteram o ambiente de quem pediu. `git fetch` só atualiza referências remotas.
 
 ## Princípios fundamentais
 
@@ -158,7 +173,7 @@ a mesma profundidade que uma mudança de arquitetura.
 
 1. Confirmar as **Entradas obrigatórias** (US e PR)
 2. Descobrir as regras do projeto: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING`, `.editorconfig`, lint. As convenções do projeto prevalecem sobre preferências pessoais
-3. Ler a descrição do PR, a US e o estado do CI (`gh pr checks`)
+3. Ler a descrição do PR, a US (ou a citada no PR) e o estado do CI (`gh pr checks`)
 4. **Nova rodada do mesmo PR:** ler os comentários anteriores (`gh pr view --comments`) para preencher "Pendências da revisão anterior"
 5. Escolher os guias pelo **mapa de sinais** (seção "Como escolher os guias") e, em cada guia aberto, começar pela seção 0 (descoberta do projeto)
 6. Avaliar o tamanho: PRs muito grandes (como referência, acima de ~400 linhas) merecem a sugestão de serem divididos, **e a revisão continua**: por ordem de risco (segurança, dados e banco, contratos, regra de negócio, depois o restante), listando em "Não verificado" o que ficou sem leitura detalhada
@@ -172,7 +187,7 @@ a mesma profundidade que uma mudança de arquitetura.
 
 ### Fase 3: Linha a linha
 
-Para cada arquivo, ler também o código em volta do trecho alterado (quem chama, o que é chamado), não só as linhas do diff. Para separar o que o PR introduziu do que já existia, usar `git blame` ou o lado antigo do diff. Verificar:
+Para cada arquivo, ler também o código em volta do trecho alterado (quem chama, o que é chamado), não só as linhas do diff, na versão do PR (ver "Ler o código completo do PR"). Para separar o que o PR introduziu do que já existia, usar `git blame` ou o lado antigo do diff. Verificar:
 - **Lógica:** casos de borda, nulos, condições de corrida
 - **Segurança:** validação de entrada, injeção, XSS, dados sensíveis em log ou URL
 - **Desempenho:** consultas repetidas, trabalho desnecessário, assinaturas sem encerramento

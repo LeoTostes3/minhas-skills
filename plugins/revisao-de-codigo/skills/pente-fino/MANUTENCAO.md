@@ -110,6 +110,8 @@ Decisões tomadas de propósito. Antes de mudar uma delas, ler o motivo.
 | Estado compartilhado sem proteção em regra de negócio e *worker* que para em silêncio: 🔴 | Falham só sob carga ou sem alerta; o teste não pega |
 | Trava em memória para regra crítica com uma única instância: 💡 citando o que muda ao escalar | O risco é real só com mais de uma instância |
 | Sem US, a revisão segue pela descrição do PR e registra "US não informada", sem inventar critérios | Critério inventado vira cobrança indevida |
+| US citada na descrição do PR é usada sem perguntar, com a origem registrada no parecer | Perguntar o que o PR já informa só adiciona atrito; registrar a origem permite corrigir se for a US errada |
+| A skill lê os arquivos do PR com `git fetch` + `git show FETCH_HEAD:<arquivo>`, nunca com `checkout` | `gh api` liberaria gravação no GitHub; `checkout` mexeria na pasta de quem pediu |
 | Algum 🔴 ou critério de aceite não atendido → 🔄 pedir mudanças; só 🟡 → 💬 comentar, ou 🔄 quando afeta dado, regra de negócio ou outro sistema | Decisão previsível e justificada, em vez de depender do humor do revisor |
 | Item não verificado não muda a decisão; vira ressalva na justificativa | A skill não executa build nem testes; a ressalva deixa isso claro sem bloquear por suposição |
 | Formatação e lint só como 🟢, e só quando o projeto não tem ferramenta que rode | O que a ferramenta resolve não se aponta à mão |
