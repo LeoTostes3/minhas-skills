@@ -9,6 +9,11 @@
       "name": "revisao-de-codigo",
       "source": "./plugins/revisao-de-codigo",
       "description": "Revisão de código em português: pente-fino para PRs, diffs e branches, com parecer por severidade e decisão clara."
+    },
+    {
+      "name": "criacao-de-skills",
+      "source": "./plugins/criacao-de-skills",
+      "description": "Criar, melhorar e testar skills do Claude Code: inclui a skill-creator oficial da Anthropic, sem alterações."
     }
   ]
 }

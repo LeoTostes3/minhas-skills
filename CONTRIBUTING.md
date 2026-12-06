@@ -63,4 +63,5 @@ Agrupar por tema (revisão de código, documentação, planejamento…), não um
 - **Nunca versionar segredos**: tokens, senhas, chaves, `.env`, `.npmrc` com credencial.
 - **Sem dados de terceiros**: nada de nomes de clientes, sistemas internos, pessoas ou trechos de código de projetos de trabalho. Exemplos usam nomes genéricos.
 - **Texto próprio**: skills de terceiros servem de inspiração, nunca de texto copiado ou traduzido.
+  - **Exceção, skill de terceiros inteira:** pode entrar uma cópia **sem nenhuma alteração** de uma skill de terceiros cuja licença permita (por exemplo Apache 2.0 ou MIT), mantendo o arquivo de licença original na pasta e registrando no `README.md` do plugin o repositório e o commit de origem. Não edite a cópia: para atualizar, copie de novo a pasta oficial; para adaptar, crie uma skill própria.
 - **Visibilidade**: o repositório começa privado. Antes de torná-lo público, revisar cada skill quanto a conteúdo específico de trabalho.

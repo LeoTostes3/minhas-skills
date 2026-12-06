@@ -9,6 +9,7 @@ Marketplace pessoal de **skills do [Claude Code](https://docs.claude.com/en/docs
 | Plugin | Skill | O que faz |
 |---|---|---|
 | `revisao-de-codigo` | [`pente-fino`](plugins/revisao-de-codigo/skills/pente-fino/README.md) | Revisão minuciosa de PRs, diffs e branches em português, contra a US e as convenções do projeto, com parecer por severidade e decisão clara |
+| `criacao-de-skills` | [`skill-creator`](plugins/criacao-de-skills/README.md) | Skill oficial da Anthropic, copiada sem alterações: cria, melhora e testa skills e ajusta a `description` para a skill ser acionada na hora certa |
 
 ---
 
@@ -31,11 +32,13 @@ git clone https://github.com/LeoTostes3/claude-skills.git "$env:USERPROFILE\clau
 ```bash
 claude plugin marketplace add ~/claude-skills
 claude plugin install revisao-de-codigo@claude-skills
+claude plugin install criacao-de-skills@claude-skills
 ```
 
 ```powershell
 claude plugin marketplace add "$env:USERPROFILE\claude-skills"
 claude plugin install revisao-de-codigo@claude-skills
+claude plugin install criacao-de-skills@claude-skills
 ```
 
 O marketplace também pode ser registrado direto pelo GitHub, sem clonar: `claude plugin marketplace add LeoTostes3/claude-skills` (o repositório é privado, então a conta do GitHub usada pelo `git` precisa ter acesso).
@@ -49,6 +52,7 @@ As skills aparecem com o prefixo do plugin, por exemplo `revisao-de-codigo:pente
 ```bash
 cd ~/claude-skills && git pull
 claude plugin update revisao-de-codigo@claude-skills
+claude plugin update criacao-de-skills@claude-skills
 ```
 
 ---

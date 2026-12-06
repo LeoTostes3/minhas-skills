@@ -1,0 +1,8 @@
+{
+  "name": "criacao-de-skills",
+  "description": "Criar, melhorar e testar skills do Claude Code: inclui a skill-creator oficial da Anthropic, sem alterações.",
+  "version": "1.0.0",
+  "author": {
+    "name": "LeoTostes3"
+  }
+}
