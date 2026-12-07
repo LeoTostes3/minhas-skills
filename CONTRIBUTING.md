@@ -7,7 +7,7 @@ Regras comuns a todas as skills deste repositório. Cada skill pode ter regras p
 ## 1. Onde editar
 
 - **O repositório é a fonte.** Edite aqui e reinstale ou atualize o plugin; não edite a cópia instalada pelo Claude Code.
-- **Para testar uma mudança** antes de publicar: `claude plugin marketplace update claude-skills` (marketplace registrado pela pasta local) e `claude plugin update <plugin>@claude-skills`, depois reinicie o Claude Code.
+- **Para testar uma mudança** antes de publicar: `claude plugin marketplace update minhas-skills` (marketplace registrado pela pasta local) e `claude plugin update <plugin>@minhas-skills`, depois reinicie o Claude Code.
 
 ---
 

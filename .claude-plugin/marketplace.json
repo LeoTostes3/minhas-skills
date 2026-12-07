@@ -1,5 +1,5 @@
 {
-  "name": "claude-skills",
+  "name": "minhas-skills",
   "owner": {
     "name": "LeoTostes3"
   },
@@ -9,6 +9,11 @@
       "name": "revisao-de-codigo",
       "source": "./plugins/revisao-de-codigo",
       "description": "Revisão de código em português: pente-fino para PRs, diffs e branches, com parecer por severidade e decisão clara."
+    },
+    {
+      "name": "planejamento",
+      "source": "./plugins/planejamento",
+      "description": "Planejamento em português: sabatina-me para testar planos, designs e decisões em rodadas de perguntas até chegar a um entendimento compartilhado."
     }
   ]
 }
