@@ -24,11 +24,11 @@ A skill **só lê**: não altera código, não publica comentários no PR, não 
 
 ## Instalação
 
-A pente-fino faz parte do plugin `revisao-de-codigo` do marketplace [`claude-skills`](../../../../README.md). Com o repositório clonado:
+A pente-fino faz parte do plugin `revisao-de-codigo` do marketplace [`minhas-skills`](../../../../README.md). Com o repositório clonado:
 
 ```bash
 claude plugin marketplace add <pasta-do-repositorio>
-claude plugin install revisao-de-codigo@claude-skills
+claude plugin install revisao-de-codigo@minhas-skills
 ```
 
 Reinicie o Claude Code. A skill aparece como `revisao-de-codigo:pente-fino`. Detalhes de clone, atualização e instalação direto pelo GitHub no README da raiz do repositório.

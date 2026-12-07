@@ -11,8 +11,8 @@ Plugin do Claude Code com skills de **revisão de código em português**. As sk
 ## Instalação
 
 ```bash
-claude plugin marketplace add LeoTostes3/claude-skills
-claude plugin install revisao-de-codigo@claude-skills
+claude plugin marketplace add LeoTostes3/minhas-skills
+claude plugin install revisao-de-codigo@minhas-skills
 ```
 
 Instruções completas no [README da raiz](../../README.md).
