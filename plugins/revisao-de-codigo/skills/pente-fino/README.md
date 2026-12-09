@@ -2,7 +2,7 @@
 
 Skill do [Claude Code](https://docs.claude.com/en/docs/claude-code) para **revisão minuciosa de código em português**. Ela lê a US e o pull request, revisa o diff contra os critérios de aceite e as convenções do próprio projeto, e entrega um parecer com localização `arquivo:linha`, severidades, sugestões de correção na medida certa e uma decisão clara.
 
-A skill **só lê**: não altera código, não publica comentários no PR, não mexe no board e não roda build nem testes.
+A skill **só lê**: não altera código, não mexe no board e não roda build nem testes. Ela só publica o parecer no PR quando você pede explicitamente, depois de entregá-lo na conversa.
 
 ---
 
@@ -47,6 +47,8 @@ Sem acesso ao board, a skill pede que você cole o título e os critérios de ac
 
 O `SKILL.md` declara apenas ferramentas de leitura: `Read`, `Grep`, `Glob`, `WebFetch` e os comandos `git fetch`, `git diff`, `git log`, `git show`, `git blame`, `gh pr view`, `gh pr diff`, `gh pr checks` e `az boards work-item show`. O `git fetch` só traz o commit do PR para leitura (`git show FETCH_HEAD:<arquivo>`); a skill nunca troca a branch nem altera a pasta de trabalho. A consulta à web serve só para documentação pública e avisos de segurança, sem enviar código ou nomes do projeto.
 
+A publicação no PR (`gh api .../reviews`) fica de fora do `allowed-tools` de propósito: o Claude Code pede a sua permissão antes de publicar.
+
 ---
 
 ## Como usar
@@ -67,6 +69,8 @@ Segunda rodada de revisão do PR 123: o autor diz que corrigiu os apontamentos.
 ```
 
 Também funciona para: caça a code smells e antipadrões numa mudança, auditoria rápida de segurança ou desempenho e segunda opinião antes de pedir a aprovação do time.
+
+**Publicar no PR:** depois do parecer na conversa, peça "publica no PR". A skill publica uma única review, com o resumo e a decisão no corpo, cada apontamento como comentário na linha e o tipo da review seguindo a decisão (aprovar, comentar ou pedir mudanças). O passo a passo está em `assets/publicacao-no-pr.md`.
 
 **Sem PR aberto:** informe a branch e a branch de destino. **Sem US:** a skill revisa pela descrição do PR e registra a ausência no parecer, sem inventar critérios.
 
@@ -107,7 +111,8 @@ pente-fino/
 ├── MANUTENCAO.md             # Guia para quem mantém a skill (não é lido na revisão)
 ├── assets/
 │   ├── checklist-rapido.md   # Checklist de uma página, conferido em toda revisão
-│   └── modelo-de-parecer.md  # Modelo do parecer final
+│   ├── modelo-de-parecer.md  # Modelo do parecer final
+│   └── publicacao-no-pr.md   # Como publicar o parecer no PR, só quando o usuário pede
 └── reference/                # Guias carregados sob demanda
     ├── angular.md, typescript.md, csharp-dotnet.md, css.md
     ├── seguranca.md, testes.md, banco-de-dados.md, contratos-de-api.md
@@ -124,7 +129,7 @@ O `SKILL.md` é carregado sempre; os guias de `reference/` entram só quando o d
 
 Antes de criar ou mudar um guia, uma severidade ou o `SKILL.md`, leia o [`MANUTENCAO.md`](MANUTENCAO.md): ele traz o molde dos guias, os lugares que precisam ficar sincronizados, a verificação de links e o registro das calibragens já decididas.
 
-Regras de conteúdo em resumo: skill genérica, exemplos com nomes genéricos, texto próprio, português do Brasil e somente leitura.
+Regras de conteúdo em resumo: skill genérica, exemplos com nomes genéricos, texto próprio, português do Brasil e somente leitura (a publicação no PR só acontece a pedido).
 
 ---
 
