@@ -12,6 +12,7 @@ Guia para **quem mantém** a skill. A skill não lê este arquivo durante uma re
 | `reference/*.md` | Guias por tecnologia e transversais | Só os que o mapa de sinais indicar |
 | `assets/checklist-rapido.md` | Checklist de uma página | Em toda revisão |
 | `assets/modelo-de-parecer.md` | Modelo do parecer final | Na montagem do parecer |
+| `assets/publicacao-no-pr.md` | Como publicar o parecer no PR (corpo, comentários nas linhas, tipo da review) | Só quando o usuário pede para publicar |
 | `README.md` | Apresentação, instalação e uso, para pessoas | Nunca |
 | `MANUTENCAO.md` | Este guia | Nunca |
 
@@ -23,7 +24,7 @@ Guia para **quem mantém** a skill. A skill não lê este arquivo durante uma re
 - **Exemplos com nomes genéricos** (`ServicoPedido`, `relatorio.component.ts`, `src/Workers/WorkerExportacao.cs`), nunca nomes de arquivos, classes, sistemas ou clientes reais.
 - **Texto próprio:** skills de terceiros servem de inspiração de estrutura, nunca de texto copiado ou traduzido.
 - **Português do Brasil**, com termos técnicos em inglês quando são o nome usual (*commit*, *worker*, `DbContext`); itálico para termo estrangeiro em prosa.
-- **Somente leitura:** nada nos guias pode orientar a skill a alterar código, publicar comentário, mudar o board ou rodar build e testes.
+- **Somente leitura:** nada nos guias pode orientar a skill a alterar código, mudar o board ou rodar build e testes. Publicar o parecer no PR só acontece a pedido explícito do usuário e segue `assets/publicacao-no-pr.md`; nenhum guia pode orientar a publicar por conta própria, e o `allowed-tools` não inclui o comando de publicação, para que a permissão seja sempre pedida.
 - **Evidência antes de regra:** item novo de catálogo nasce de um caso observado num repositório ou de referência reconhecida; contagens e exemplos reais ficam fora do guia (servem só para decidir a severidade).
 - **Sem números que envelhecem:** não citar contagem de linhas, de guias ou de ocorrências em texto que a skill carrega.
 

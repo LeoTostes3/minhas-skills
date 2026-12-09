@@ -41,7 +41,7 @@ A skill apenas lê e analisa: não altera código.
 - **Decisão clara:** terminar sempre com aprovar, comentar ou pedir mudanças.
 - **Só o que o diff introduz ou agrava:** a dívida antiga do arquivo vai para "Achados pré-existentes", fora da decisão. Exceção: em segurança, copiar um padrão vulnerável que já existe conta como achado do PR.
 - **Convenção do projeto acima da preferência pessoal:** o que o projeto decidiu por escrito, ou pratica de forma consistente, é a referência.
-- **Somente leitura:** a skill não altera código, não publica comentários no PR, não altera o item de trabalho e não roda build nem testes. O que depende de execução vai para "Não verificado".
+- **Somente leitura:** a skill não altera código, não altera o item de trabalho e não roda build nem testes. O que depende de execução vai para "Não verificado". Também não publica nada no PR por conta própria: só publica o parecer quando o usuário pede explicitamente, seguindo "Publicar no PR (só a pedido)".
 
 ## Quando usar
 
@@ -55,7 +55,8 @@ A skill apenas lê e analisa: não altera código.
 ## Quando não usar
 
 - Para escrever ou alterar código: a skill apenas lê e analisa
-- Para publicar o parecer no PR ou atualizar o board: entregar o parecer na conversa; publicar é decisão de quem pediu
+- Para atualizar o board: entregar o parecer na conversa
+- Para publicar o parecer no PR sem que o usuário tenha pedido: o parecer vai primeiro para a conversa, e publicar é decisão de quem pediu a revisão
 - Para definir processos ou regras de revisão do time
 
 ## Entradas obrigatórias
@@ -315,6 +316,7 @@ Aplicáveis a qualquer tecnologia:
 
 - `assets/modelo-de-parecer.md`: modelo do parecer final
 - `assets/checklist-rapido.md`: checklist de consulta rápida, para conferir em toda revisão
+- `assets/publicacao-no-pr.md`: como publicar o parecer no PR quando o usuário pede (corpo da review, comentários nas linhas, tipo da review, comandos)
 
 ## Formato da resposta
 
@@ -343,3 +345,16 @@ Entregar o parecer nesta ordem (modelo completo em `assets/modelo-de-parecer.md`
 Achados pré-existentes não mudam a decisão. Em segurança, a cópia de um padrão vulnerável já existente conta como achado do PR (ver `reference/seguranca.md`).
 
 Regras: nenhum comentário sem localização; não repetir o mesmo assunto em vários comentários do mesmo arquivo; omitir seções sem conteúdo, exceto Identificação, Resumo, Não verificado e Decisão.
+
+## Publicar no PR (só a pedido)
+
+Só quando o usuário pede explicitamente ("publica no PR", "comenta no PR"), depois que o parecer já foi entregue na conversa. Ler `assets/publicacao-no-pr.md` antes de publicar. O essencial:
+
+1. **Uma review só**, no commit revisado: nada de comentários avulsos nem várias reviews para a mesma rodada.
+2. **O corpo da review é obrigatório:** identificação, resumo com a contagem, pontos positivos, publicação e dependências, não verificado, achados pré-existentes e decisão. Review só com comentários nas linhas está incompleta.
+3. **Cada 🔴, 🟡, 🟢 e 💡 vira um comentário na linha**, com o mesmo texto do parecer. Apontamento em arquivo ou linha fora do diff vai para o corpo, com `arquivo:linha`.
+4. **O tipo da review segue a decisão:** ✅ `APPROVE`, 💬 `COMMENT`, 🔄 `REQUEST_CHANGES`. Se o usuário pedir para aprovar e a decisão for 💬 ou 🔄, avisar antes e só aprovar com a confirmação dele.
+5. **Antes de publicar**, conferir que o *head* do PR ainda é o commit revisado; se mudou, avisar e oferecer uma nova rodada.
+6. **Depois de publicar**, devolver o link da review e a lista `arquivo:linha` dos comentários publicados.
+
+Publicar no PR não autoriza mexer no board, resolver conversas ou fazer merge.
